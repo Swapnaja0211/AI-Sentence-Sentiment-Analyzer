@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Naive Bayes Sentiment Analyzer</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+background: radial-gradient(circle at top left,#1f1c2c,#090810);
+color:white;
+}
+
+.card{
+width:420px;
+padding:40px;
+border-radius:20px;
+background:#121212;
+box-shadow:0 0 40px rgba(138,43,226,0.4);
+text-align:center;
+}
+
+h1{
+margin-bottom:25px;
+background: linear-gradient(90deg,#6a5af9,#b624ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid #333;
+background:#1e1e1e;
+color:white;
+font-size:14px;
+outline:none;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+background:linear-gradient(90deg,#6a5af9,#8e44ff);
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+#result{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+}
+
+.stats{
+margin-top:25px;
+text-align:left;
+}
+
+.stat-card{
+margin-bottom:15px;
+}
+
+.bar{
+height:10px;
+background:#2b2b2b;
+border-radius:20px;
+overflow:hidden;
+margin:6px 0;
+}
+
+.fill{
+height:100%;
+border-radius:20px;
+}
+
+.purple{
+background:linear-gradient(90deg,#6a5af9,#b624ff);
+}
+
+.green{
+background:#4cd137;
+}
+
+.red{
+background:#ff4d4d;
+}
+
+.stat-card span{
+font-size:13px;
+color:#ccc;
+}
+
+.mini-info{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.box{
+background:#1c1c1c;
+padding:12px;
+border-radius:10px;
+width:48%;
+text-align:center;
+}
+
+.box h3{
+margin:0;
+color:#8e44ff;
+}
+
+.box p{
+margin:2px 0 0;
+font-size:12px;
+color:#aaa;
+}
+
+.accuracy{
+margin-top:15px;
+font-size:13px;
+color:#bbb;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Sentence Sentiment Analyzer</h1>
+
+<form method="POST">
+<input type="text" name="sentence" placeholder="Type your sentence here..." required>
+<button type="submit">Analyze</button>
+</form>
+
+{% if prediction %}
+
+<div id="result">
+
+{% if prediction == "Positive" %}
+<span style="color:#4cd137;">😊 Positive</span>
+
+{% elif prediction == "Negative" %}
+<span style="color:#ff4d4d;">😞 Negative</span>
+
+{% else %}
+<span style="color:#f1c40f;">😐 Neutral</span>
+
+{% endif %}
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<p>Confidence</p>
+<div class="bar">
+<div class="fill purple" style="width: {{ confidence }}%"></div>
+</div>
+<span>{{ confidence }}%</span>
+</div>
+
+<div class="stat-card">
+<p>Positive Probability</p>
+<div class="bar">
+<div class="fill green" style="width: {{ pos_prob }}%"></div>
+</div>
+<span>{{ pos_prob }}%</span>
+</div>
+
+<div class="stat-card">
+<p>Negative Probability</p>
+<div class="bar">
+<div class="fill red" style="width: {{ neg_prob }}%"></div>
+</div>
+<span>{{ neg_prob }}%</span>
+</div>
+
+<div class="mini-info">
+
+<div class="box">
+<h3>{{ word_count }}</h3>
+<p>Total Words</p>
+</div>
+
+<div class="box">
+<h3>{{ accuracy }}%</h3>
+<p>Model Accuracy</p>
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
